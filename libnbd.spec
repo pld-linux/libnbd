@@ -13,12 +13,12 @@
 Summary:	NBD client library in userspace
 Summary(pl.UTF-8):	Biblioteka klienta NBD w przestrzeni użytkownika
 Name:		libnbd
-Version:	1.24.2
+Version:	1.24.4
 Release:	1
 License:	LGPL v2+
 Group:		Libraries
 Source0:	https://download.libguestfs.org/libnbd/1.24-stable/%{name}-%{version}.tar.gz
-# Source0-md5:	20684ad4cd1c54746b295f1b08a47afc
+# Source0-md5:	ac32b8741844b0b64397d96d5116eb5e
 URL:		https://github.com/libguestfs/libnbd
 BuildRequires:	autoconf >= 2.50
 BuildRequires:	automake
@@ -287,5 +287,7 @@ rm -rf $RPM_BUILD_ROOT
 %{bash_compdir}/nbdfuse
 %{bash_compdir}/nbdinfo
 %{bash_compdir}/nbdsh
+%if %{with ublk}
 %{bash_compdir}/nbdublk
+%endif
 %{bash_compdir}/nbdzero
